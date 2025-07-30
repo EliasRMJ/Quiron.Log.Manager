@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Quiron.Log.Manager.Logging
 {
-    public class FileLogger(string logSys, bool isParent = false, string userName = "system") : ILogger
+    public class FileLogger(string logSys, bool isParent = false, string userName = "unknown") : ILogger
     {
         private static readonly Lock _lock = new();
 
@@ -17,8 +17,9 @@ namespace Quiron.Log.Manager.Logging
             if (!IsEnabled(logLevel)) return;
 
             var userLog = userName;
-            var eventName = eventId.Name ?? "no-event";
+            var eventName = eventId.Name ?? "no.event";
             var methodName = "GET";
+            var ip = "no.ip";
             if (!string.IsNullOrWhiteSpace(eventId.Name))
             {
                 var eventInfo = eventId.Name.Split('#');
@@ -27,9 +28,11 @@ namespace Quiron.Log.Manager.Logging
                     userLog = $"{eventInfo[1]}";
                 if (eventInfo.Length > 2)
                     methodName = $"{eventInfo[2]}";
+                if (eventInfo.Length > 3)
+                    ip = $"{eventInfo[3]}";
             }
 
-            var logMessage = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{logLevel}] - {eventId.Id}|{eventName}|{userLog}|{methodName} - {formatter(state, exception)}{Environment.NewLine}";
+            var logMessage = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{logLevel}] - {eventId.Id}|{eventName}|{userLog}|{methodName}|{ip} - {formatter(state, exception)}{Environment.NewLine}";
             this.CreateLogDirectory(logMessage);
         }
 

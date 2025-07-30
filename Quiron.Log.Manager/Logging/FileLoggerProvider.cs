@@ -2,7 +2,7 @@
 
 namespace Quiron.Log.Manager.Logging
 {
-    public class FileLoggerProvider(string logSys = "logs", bool isParent = false, string userName = "System") 
+    public class FileLoggerProvider(string logSys = "logs", bool isParent = false, string userName = "unknown") 
         : ILoggerProvider
     {
         public ILogger CreateLogger(string categoryName)

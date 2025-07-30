@@ -65,6 +65,7 @@ namespace Quiron.Log.Manager
                     viewLogViewModels[i].EventName = events[1].Replace("-", string.Empty).Trim();
                     viewLogViewModels[i].UserName = events[2].Replace("-", string.Empty).Trim();
                     viewLogViewModels[i].Method = events[3].Replace("-", string.Empty).Trim();
+                    viewLogViewModels[i].Ip = events[4].Replace("-", string.Empty).Trim();
                 }
                 catch { continue; }
             }

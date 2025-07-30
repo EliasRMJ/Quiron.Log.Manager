@@ -9,5 +9,6 @@
         , string EventName = ""
         , string UserName= ""
         , string Method = ""
+        , string Ip = ""
      );
 }
