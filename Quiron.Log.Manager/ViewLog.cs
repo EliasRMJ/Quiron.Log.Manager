@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Quiron.Log.Manager.Constants;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace Quiron.Log.Manager
@@ -16,7 +17,8 @@ namespace Quiron.Log.Manager
 
         public async Task<HeaderLogViewModel> GetAsync(DateOnly begin, DateOnly end
             , string? text = "", string? eventName = "", string? type = ""
-            , string folder = "logs", int pageNumber = -1, int pageSize = -1, bool isParent = false)
+            , string folder = "logs", int pageNumber = -1, int pageSize = -1
+            , bool isParent = false, string key = Codes.DefaultKey)
         {
             var currentDirectory = Directory.GetCurrentDirectory();
             var parentDirectory = Directory.GetParent(currentDirectory)!.FullName;
@@ -46,6 +48,9 @@ namespace Quiron.Log.Manager
             if (!string.IsNullOrWhiteSpace(eventName))
                 allLines = [.. allLines.Where(line => line.Contains(eventName, StringComparison.OrdinalIgnoreCase))];
 
+            allLines = [.. allLines.Where(line => (line.Contains(key, StringComparison.OrdinalIgnoreCase)) || 
+                                                   line.Contains(Codes.DefaultKey, StringComparison.OrdinalIgnoreCase))];
+
             var viewLogViewModels = new ViewLogViewModel[allLines.Count()];
             for (int i = 0; i < allLines.Count(); i++)
             {
@@ -66,6 +71,7 @@ namespace Quiron.Log.Manager
                     viewLogViewModels[i].UserName = events[2].Replace("-", string.Empty).Trim();
                     viewLogViewModels[i].Method = events[3].Replace("-", string.Empty).Trim();
                     viewLogViewModels[i].Ip = events[4].Replace("-", string.Empty).Trim();
+                    viewLogViewModels[i].Key = events[5].Replace("-", string.Empty).Trim();
                 }
                 catch { continue; }
             }

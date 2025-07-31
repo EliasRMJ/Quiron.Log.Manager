@@ -16,11 +16,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCopyrightAttribute("MIT")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("Package created to customize the server\'s default log manager (ILogger), as well " +
     "as providing an interface to format the log text into a JSON list.")]
-[assembly: System.Reflection.AssemblyFileVersionAttribute("1.3.07.1")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.3.07+aff481b205f333877220140cf6ea582bb545a602")]
+[assembly: System.Reflection.AssemblyFileVersionAttribute("1.3.08.1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.3.08+612b9c1f529c3d83d6f5be1d069d24bba7649da3")]
 [assembly: System.Reflection.AssemblyProductAttribute("Quiron.Log.Manager")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Quiron.Log.Manager")]
-[assembly: System.Reflection.AssemblyVersionAttribute("1.3.07.1")]
+[assembly: System.Reflection.AssemblyVersionAttribute("1.3.08.1")]
 [assembly: System.Resources.NeutralResourcesLanguageAttribute("en")]
 
 // Gerado pela classe WriteCodeFragment do MSBuild.

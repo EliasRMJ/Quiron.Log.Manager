@@ -1,4 +1,6 @@
-﻿namespace Quiron.Log.Manager
+﻿using Quiron.Log.Manager.Constants;
+
+namespace Quiron.Log.Manager
 {
     public record struct ViewLogViewModel(
           int Index
@@ -10,5 +12,6 @@
         , string UserName= ""
         , string Method = ""
         , string Ip = ""
+        , string Key = Codes.DefaultKey
      );
 }

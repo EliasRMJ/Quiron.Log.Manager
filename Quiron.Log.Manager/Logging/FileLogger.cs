@@ -1,9 +1,13 @@
 ﻿using Microsoft.Extensions.Logging;
+using Quiron.Log.Manager.Constants;
 using System.Text;
 
 namespace Quiron.Log.Manager.Logging
 {
-    public class FileLogger(string logSys, bool isParent = false, string userName = "unknown") : ILogger
+    public class FileLogger(string logSys
+                          , bool isParent = false
+                          , string userName = "unknown") 
+        : ILogger
     {
         private static readonly Lock _lock = new();
 
@@ -20,6 +24,7 @@ namespace Quiron.Log.Manager.Logging
             var eventName = eventId.Name ?? "no.event";
             var methodName = "GET";
             var ip = "no.ip";
+            var key = Codes.DefaultKey;
             if (!string.IsNullOrWhiteSpace(eventId.Name))
             {
                 var eventInfo = eventId.Name.Split('#');
@@ -30,9 +35,11 @@ namespace Quiron.Log.Manager.Logging
                     methodName = $"{eventInfo[2]}";
                 if (eventInfo.Length > 3)
                     ip = $"{eventInfo[3]}";
+                if (eventInfo.Length > 4)
+                    key = $"{eventInfo[4]}";
             }
 
-            var logMessage = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{logLevel}] - {eventId.Id}|{eventName}|{userLog}|{methodName}|{ip} - {formatter(state, exception)}{Environment.NewLine}";
+            var logMessage = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{logLevel}] - {eventId.Id}|{eventName}|{userLog}|{methodName}|{ip}|{key} - {formatter(state, exception)}{Environment.NewLine}";
             this.CreateLogDirectory(logMessage);
         }
 
